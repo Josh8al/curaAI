@@ -89,6 +89,9 @@ export default function Chat() {
 
 		const attachedFile = selectedFile;
 
+		setSelectedFile(null);
+		if (fileInputRef.current) fileInputRef.current.value = "";
+
 		const nextMessages = [
 			...messages,
 			{
@@ -105,7 +108,6 @@ export default function Chat() {
 		];
 		setMessages(nextMessages);
 		setInput("");
-		clearSelectedFile();
 		setError("");
 		setLoading(true);
 		setScanning(!!attachedFile);
